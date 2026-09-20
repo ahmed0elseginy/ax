@@ -12,4 +12,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-defaultBaseImage: gcr.io/distroless/static
+defaultBaseImage: cgr.dev/chainguard/static:latest
+baseImageOverrides:
+  github.com/google/ax/cmd/ax-task-runner: alpine/git:latest
+builds:
+  - id: ax-controller
+    main: ./cmd/ax-controller
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+  - id: ax-task-runner
+    main: ./cmd/ax-task-runner
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+
